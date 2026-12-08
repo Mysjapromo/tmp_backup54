@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suite de Pulkovo</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; background: #f4f2ec; color: #2b2b2b; max-width: 760px; margin: 0 auto; padding: 24px 20px 40px; }
+  h1 { font-size: 1.9em; margin: 0 0 4px; }
+  .sub { color: #6b665c; font-style: italic; margin: 0 0 28px; }
+  h2 { font-size: 1.15em; border-bottom: 1px solid #cfc8b8; padding-bottom: 6px; margin: 30px 0 14px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed #e2dccc; flex-wrap: wrap; }
+  .row a { color: #1a4c8b; text-decoration: none; }
+  .row a:hover { text-decoration: underline; }
+  .fmts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fmts a { border: 1px solid #b9b09a; border-radius: 14px; padding: 2px 12px; font-size: 0.85em; color: #3d3a30; text-decoration: none; font-family: Verdana, sans-serif; }
+  .fmts a:hover { background: #eae4d4; }
+  .note { color: #6b665c; font-size: 0.85em; margin-top: 34px; border-top: 1px solid #cfc8b8; padding-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Suite de Pulkovo</h1>
+<p class="sub">книги и материалы — выбирайте формат и читайте</p>
+
+<h2>📚 Книга</h2>
+<div class="row"><span>Suite de Pulkovo - v31.1</span>
+  <span class="fmts">
+    <a href="Книга/EPUB/Suite de Pulkovo - v31.1.epub" download>EPUB</a>
+    <a href="Книга/FB2/Suite de Pulkovo - v31.1.fb2" download>FB2</a>
+    <a href="Книга/MOBI/Suite de Pulkovo - v31.1.mobi" download>MOBI</a>
+    <a href="Книга/Комп PDF/Suite de Pulkovo - v31.1.pdf">PDF</a>
+  </span></div>
+<div class="row"><span>Глоссарий - Suite</span>
+  <span class="fmts">
+    <a href="Книга/EPUB/Глоссарий - Suite.epub" download>EPUB</a>
+    <a href="Книга/FB2/Глоссарий - Suite.fb2" download>FB2</a>
+    <a href="Книга/MOBI/Глоссарий - Suite.mobi" download>MOBI</a>
+    <a href="Книга/Комп PDF/Глоссарий - Suite.pdf">PDF</a>
+  </span></div>
+
+<h2>🖼 Обзор</h2>
+<div class="row"><a href="Обзор/Партитура.pdf">Партитура</a></div>
+<div class="row"><a href="Обзор/Рецензия.pdf">Рецензия</a></div>
+
+<h2>💬 Комикс</h2>
+<div class="row"><a href="Комикс/Сюита-Мурзилка-комп.pdf">Сюита-Мурзилка (компьютерная версия)</a></div>
+<div class="row"><a href="Комикс/Сюита-Мурзилка-мобил.pdf">Сюита-Мурзилка (мобильная версия)</a></div>
+
+<p class="note">PDF открывается прямо в браузере. EPUB, FB2 и MOBI скачиваются — их читает приложение для книг на вашем устройстве.</p>
+
+<script>
+// Страховка: принудительное скачивание книжных форматов через blob,
+// работает и там, где браузер норовит «показать» файл вместо скачивания.
+document.querySelectorAll('a[download]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    e.preventDefault();
+    fetch(a.getAttribute('href'))
+      .then(function (r) { return r.blob(); })
+      .then(function (b) {
+        var u = URL.createObjectURL(b);
+        var t = document.createElement('a');
+        t.href = u; t.download = a.getAttribute('href').split('/').pop();
+        document.body.appendChild(t); t.click(); t.remove();
+        setTimeout(function () { URL.revokeObjectURL(u); }, 5000);
+      })
+      .catch(function () { window.location.href = a.getAttribute('href'); });
+  });
+});
+</script>
+</body>
+</html>
